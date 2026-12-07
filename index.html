@@ -5,54 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vaibhav Farms | Shudh Organic Sheti</title>
 
-  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --primary: #2e7d32;
       --primary-dark: #1b5e20;
       --light-green: #e8f5e9;
+      --earth: #5d4037;
+      --cream: #fdf6e3;
     }
 
     * {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
       scroll-behavior: smooth;
+      background: #f9f9f9;
     }
 
-    /* Navbar */
+    /* ========== NAVBAR ========== */
     .navbar {
-      background: rgba(255, 255, 255, 0.97) !important;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.97) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0  20px rgba(0,0,0,0.08);
       padding: 12px 0;
     }
-
     .navbar-brand {
       font-weight: 700;
       color: var(--primary) !important;
       font-size: 1.55rem;
     }
-
     .nav-link {
       font-weight: 500;
       color: #333 !important;
-      margin: 0 10px;
+      margin: 0 12px;
       position: relative;
     }
-
-    .nav-link:hover,
-    .nav-link.active {
+    .nav-link:hover, .nav-link.active {
       color: var(--primary) !important;
     }
-
     .nav-link::after {
       content: '';
       position: absolute;
@@ -61,60 +59,175 @@
       bottom: 0;
       left: 0;
       background: var(--primary);
-      transition: width 0.3s;
+      transition: 0.3s;
     }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
+    .nav-link:hover::after, .nav-link.active::after {
       width: 100%;
     }
 
-    /* Hero */
+    /* ========== HERO HERO + ANIMATED PIPE ========== */
     .hero {
-      background: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)),
-                  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      position: relative;
       min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       display: flex;
       align-items: center;
       color: white;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
     }
 
     .hero h1 {
-      font-size: 3.3rem;
+      font-size: 3.4rem;
       font-weight: 700;
-      line-height: 1.2;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
 
-    .hero .tagline {
-      font-size: 1.35rem;
-      font-weight: 500;
+    .tagline {
+      font-size: 1.5rem;
       color: #c8e6c9;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
     }
 
+    /* ===== ANIMATED PIPE + WATER ===== */
+    .pipe-container {
+      position: absolute;
+      right: 8%;
+      top: 18%;
+      z-index: 10;
+      width: 80px;
+    }
+
+    .pipe {
+      width: 28px;
+      height: 140px;
+      background: linear-gradient(to right, #78909c, #546e7a, #78909c);
+      border-radius: 6px 6px 0 0;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 3px 0 10px rgba(0,0,0,0.3);
+    }
+
+    .pipe::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: -12px;
+      width: 52px;
+      height: 22px;
+      background: linear-gradient(to right, #607d8b, #455a64);
+      border-radius: 8px;
+    }
+
+    .pipe::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 4px;
+      width: 20px;
+      height: 16px;
+      background: #455a64;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Water drops */
+    .water-drop {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      background: #29b6f6;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.85;
+      animation: fall 1.8s infinite linear;
+    }
+
+    .water-drop:nth-child(1) { animation-delay: 0s; }
+    .water-drop:nth-child(2) { animation-delay: 0.45s; }
+    .water-drop:nth-child(3) { animation-delay: 0.9s; }
+    .water-drop:nth-child(4) { animation-delay: 1.35s; }
+
+    @keyframes fall {
+      0% {
+        top: 145px;
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1);
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        top: 380px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0.6);
+      }
+    }
+
+    /* Splash effect */
+    .splash {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 10px;
+      background: rgba(41, 182, 246, 0.3);
+      border-radius: 50%;
+      animation: splash 1.8s infinite;
+    }
+
+    @keyframes splash {
+      0%, 100% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+      50% { transform: translateX(-50%) scale(1.4); opacity: 0.6; }
+    }
+
+    /* Floating leaves */
+    .leaf {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.6;
+      animation: floatLeaf 12s infinite linear;
+      z-index: 2;
+    }
+    .leaf1 { top: 20%; left: 10%; animation-delay: 0s; }
+    .leaf2 { top: 40%; left: 80%; animation-delay: 3s; }
+    .leaf3 { top: 70%; left: 15%; animation-delay: 6s; }
+
+    @keyframes floatLeaf {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    /* Buttons */
     .btn-primary-custom {
       background: var(--primary);
       border: none;
-      padding: 13px 34px;
+      padding: 14px 36px;
       font-weight: 600;
       border-radius: 50px;
-      transition: all 0.3s;
+      transition: 0.3s;
     }
-
     .btn-primary-custom:hover {
       background: var(--primary-dark);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(46,125,50,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(46,125,50,0.35);
     }
-
     .btn-outline-custom {
       border: 2px solid white;
       color: white;
-      padding: 12px 34px;
+      padding: 13px 36px;
       font-weight: 600;
       border-radius: 50px;
-      transition: all 0.3s;
+      transition: 0.3s;
     }
-
     .btn-outline-custom:hover {
       background: white;
       color: var(--primary);
@@ -125,110 +238,121 @@
       font-weight: 700;
       position: relative;
       display: inline-block;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
-
     .section-title::after {
       content: '';
       position: absolute;
-      width: 60px;
+      width: 70px;
       height: 4px;
       background: var(--primary);
-      bottom: -10px;
+      bottom: -12px;
       left: 50%;
       transform: translateX(-50%);
-      border-radius: 2px;
+      border-radius: 3px;
     }
 
     /* About */
     .about-img {
-      border-radius: 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      transition: 0.4s;
+    }
+    .about-img:hover {
+      transform: scale(1.02);
     }
 
     /* Services */
     .service-card {
       border: none;
-      border-radius: 18px;
+      border-radius: 20px;
       background: white;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      transition: 0.4s;
       height: 100%;
+      overflow: hidden;
     }
-
     .service-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(46,125,50,0.15);
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(46,125,50,0.18);
     }
-
     .service-icon {
-      width: 70px;
-      height: 70px;
+      width: 75px;
+      height: 75px;
       background: var(--light-green);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
+      font-size: 2rem;
       color: var(--primary);
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
+      transition: 0.3s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--primary);
+      color: white;
+      transform: rotateY(180deg);
     }
 
     /* Products */
     .product-card {
       border: none;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.4s;
       height: 100%;
+      background: white;
     }
-
     .product-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-10px);
+      box-shadow: 0 25px 45px rgba(0,0,0,0.12);
     }
-
     .product-card img {
-      height: 220px;
+      height: 230px;
       object-fit: cover;
-      transition: 0.5s;
+      transition: 0.6s;
     }
-
     .product-card:hover img {
-      transform: scale(1.07);
+      transform: scale(1.1);
     }
-
-    .product-price {
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 1.2rem;
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 600;
     }
 
     /* Stats */
     .stats {
-      background: var(--primary);
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
       color: white;
+      position: relative;
+      overflow: hidden;
     }
-
     .stat-number {
-      font-size: 2.8rem;
+      font-size: 3rem;
       font-weight: 700;
     }
 
     /* Contact */
     .contact-form {
       background: white;
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 40px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
     }
-
     .form-control {
-      border-radius: 12px;
-      padding: 12px 16px;
-      border: 1px solid #ddd;
+      border-radius: 14px;
+      padding: 13px 18px;
+      border: 1.5px solid #e0e0e0;
     }
-
     .form-control:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 0.2rem rgba(46,125,50,0.2);
@@ -239,40 +363,34 @@
       background: #1b5e20;
       color: #e8f5e9;
     }
-
-    footer a {
-      color: #c8e6c9;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: white;
-    }
+    footer a { color: #c8e6c9; text-decoration: none; }
+    footer a:hover { color: white; }
 
     .social-icons a {
-      width: 42px;
-      height: 42px;
-      background: rgba(255,255,255,0.1);
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.12);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-right: 10px;
       transition: 0.3s;
+      font-size: 1.2rem;
     }
-
     .social-icons a:hover {
       background: white;
       color: var(--primary) !important;
+      transform: translateY(-4px);
     }
 
-    /* Back to Top */
+    /* Back to top */
     #backToTop {
       position: fixed;
       bottom: 30px;
       right: 30px;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       background: var(--primary);
       color: white;
       border: none;
@@ -280,22 +398,34 @@
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       z-index: 999;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      transition: 0.3s;
     }
-
     #backToTop:hover {
       background: var(--primary-dark);
+      transform: translateY(-5px);
     }
 
+    /* Responsive */
+    @media (max-width: 992px) {
+      .pipe-container { display: none; }
+    }
     @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.3rem;
-      }
-      .hero .tagline {
-        font-size: 1.15rem;
-      }
+      .hero h1 { font-size: 2.4rem; }
+      .tagline { font-size: 1.2rem; }
+    }
+
+    /* Fade animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -314,53 +444,79 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Fresh Bhajipala</a></li>
           <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- ==================== HERO ==================== -->
   <section id="home" class="hero">
-    <div class="container">
+    <!-- Floating leaves -->
+    <div class="leaf leaf1">🍃</div>
+    <div class="leaf leaf2">🌿</div>
+    <div class="leaf leaf3">🍃</div>
+
+    <!-- Animated Pipe + Water -->
+    <div class="pipe-container">
+      <div class="pipe"></div>
+      <div class="water-drop"></div>
+      <div class="water-drop"></div>
+      <div class="water-drop"></div>
+      <div class="water-drop"></div>
+      <div class="splash"></div>
+    </div>
+
+    <div class="container hero-content">
       <div class="row">
-        <div class="col-lg-8">
+        <div class="col-lg-7">
           <h1 class="mb-3">Vaibhav Farms</h1>
-          <p class="tagline mb-4">Shudh Organic Sheti, Gharagharat Organic</p>
-          <p class="mb-5">Pure, chemical-free organic vegetables, fruits and farm products grown with love in Supali, Pandharpur.</p>
+          <p class="tagline">Shudh Organic Sheti, Gharagharat Organic</p>
+          <p class="mb-4 fs-5">Fresh organic vegetables straight from our fields in Supali, Pandharpur. Grown with pure water, no chemicals & lots of love.</p>
           <div class="d-flex flex-wrap gap-3">
-            <a href="#products" class="btn btn-primary-custom text-white">Our Products</a>
-            <a href="#contact" class="btn btn-outline-custom">Contact Us</a>
+            <a href="#products" class="btn btn-primary-custom text-white">View Fresh Bhajipala</a>
+            <a href="https://wa.me/919561900745" class="btn btn-outline-custom">
+              <i class="bi bi-whatsapp me-2"></i> Order Now
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- ==================== ABOUT ==================== -->
   <section id="about" class="py-5">
     <div class="container py-5">
       <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80" 
-               class="img-fluid about-img" alt="Vaibhav Farms">
+        <div class="col-lg-6 fade-up">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80" 
+               class="img-fluid about-img" alt="Vaibhav Farms Field">
         </div>
-        <div class="col-lg-6">
+        <div class="col-lg-6 fade-up">
           <h2 class="section-title">About Vaibhav Farms</h2>
           <p class="mt-4 text-muted">
-            Owned by <strong>Vaibhav Yelmar</strong>, Vaibhav Farms is dedicated to pure organic farming. 
-            We grow healthy, chemical-free food using traditional and sustainable methods.
+            Owned by <strong>Vaibhav Yelmar</strong>, our farm is located in the fertile land of <strong>Supali, Pandharpur</strong>. 
+            We practice pure organic farming using traditional methods and natural water from the fields.
           </p>
           <p class="text-muted">
-            Located in Supali, Pandharpur (Solapur), we believe in delivering fresh farm produce directly to your home.
+            Every vegetable is grown without chemicals, harvested fresh every morning, and delivered with care so that your family gets real nutrition.
           </p>
 
           <div class="row g-4 mt-3">
             <div class="col-6">
               <div class="d-flex align-items-center">
-                <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                <i class="bi bi-droplet-fill text-success fs-3 me-3"></i>
+                <div>
+                  <h6 class="mb-0">Natural Water</h6>
+                  <small class="text-muted">From Fields</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-flower1 text-success fs-3 me-3"></i>
                 <div>
                   <h6 class="mb-0">100% Organic</h6>
                   <small class="text-muted">No Chemicals</small>
@@ -369,28 +525,19 @@
             </div>
             <div class="col-6">
               <div class="d-flex align-items-center">
-                <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
-                <div>
-                  <h6 class="mb-0">Fresh Daily</h6>
-                  <small class="text-muted">Harvested</small>
-                </div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="d-flex align-items-center">
-                <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                <i class="bi bi-truck text-success fs-3 me-3"></i>
                 <div>
                   <h6 class="mb-0">Home Delivery</h6>
-                  <small class="text-muted">Available</small>
+                  <small class="text-muted">Pandharpur Area</small>
                 </div>
               </div>
             </div>
             <div class="col-6">
               <div class="d-flex align-items-center">
-                <i class="bi bi-check-circle-fill text-success fs-4 me-3"></i>
+                <i class="bi bi-sunrise text-success fs-3 me-3"></i>
                 <div>
-                  <h6 class="mb-0">Local Farm</h6>
-                  <small class="text-muted">Pandharpur</small>
+                  <h6 class="mb-0">Fresh Morning</h6>
+                  <small class="text-muted">Harvested Daily</small>
                 </div>
               </div>
             </div>
@@ -400,139 +547,98 @@
     </div>
   </section>
 
-  <!-- Stats -->
+  <!-- ==================== STATS ==================== -->
   <section class="stats py-5">
     <div class="container">
       <div class="row text-center g-4">
         <div class="col-6 col-md-3">
           <div class="stat-number" data-count="50">0</div>
-          <p class="mb-0">Acres Farmland</p>
+          <p class="mb-0">Acres of Farm</p>
         </div>
         <div class="col-6 col-md-3">
-          <div class="stat-number" data-count="30">0</div>
-          <p class="mb-0">Organic Crops</p>
+          <div class="stat-number" data-count="35">0</div>
+          <p class="mb-0">Types of Bhajipala</p>
         </div>
         <div class="col-6 col-md-3">
-          <div class="stat-number" data-count="500">0</div>
+          <div class="stat-number" data-count="600">0</div>
           <p class="mb-0">Happy Families</p>
         </div>
         <div class="col-6 col-md-3">
           <div class="stat-number" data-count="8">0</div>
-          <p class="mb-0">Years Experience</p>
+          <p class="mb-0">Years of Trust</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" class="py-5 bg-light">
-    <div class="container py-5">
-      <div class="text-center mb-5">
-        <h2 class="section-title">Our Services</h2>
-        <p class="text-muted mt-3">What we offer at Vaibhav Farms</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="card service-card p-4 text-center">
-            <div class="service-icon">
-              <i class="bi bi-basket"></i>
-            </div>
-            <h5>Fresh Produce</h5>
-            <p class="text-muted small">Daily harvested organic vegetables and fruits.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="card service-card p-4 text-center">
-            <div class="service-icon">
-              <i class="bi bi-truck"></i>
-            </div>
-            <h5>Home Delivery</h5>
-            <p class="text-muted small">Farm fresh products delivered to your doorstep.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="card service-card p-4 text-center">
-            <div class="service-icon">
-              <i class="bi bi-people"></i>
-            </div>
-            <h5>Farm Visit</h5>
-            <p class="text-muted small">Visit our farm in Supali and see organic farming.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="card service-card p-4 text-center">
-            <div class="service-icon">
-              <i class="bi bi-shop"></i>
-            </div>
-            <h5>Direct Sale</h5>
-            <p class="text-muted small">Buy directly from the farm at best prices.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products -->
+  <!-- ==================== FRESH BHAJIPALA ==================== -->
   <section id="products" class="py-5">
     <div class="container py-5">
-      <div class="text-center mb-5">
-        <h2 class="section-title">Our Products</h2>
-        <p class="text-muted mt-3">Shudh Organic products from Vaibhav Farms</p>
+      <div class="text-center mb-5 fade-up">
+        <h2 class="section-title">Fresh Bhajipala</h2>
+        <p class="text-muted mt-3">Today’s fresh organic vegetables from our fields</p>
       </div>
 
       <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="card product-card">
-            <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Vegetables">
+        <!-- Product 1 -->
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card product-card position-relative">
+            <span class="product-badge">Fresh Today</span>
+            <img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Leafy Vegetables">
             <div class="card-body">
-              <h5 class="card-title">Organic Vegetables</h5>
-              <p class="card-text text-muted small">Fresh seasonal vegetables from our farm.</p>
+              <h5 class="card-title">Palak, Methi & Leafy</h5>
+              <p class="card-text text-muted small">Fresh green leafy vegetables harvested this morning.</p>
               <div class="d-flex justify-content-between align-items-center">
-                <span class="product-price">Fresh Daily</span>
-                <a href="https://wa.me/919561900745" class="btn btn-sm btn-outline-success rounded-pill">Order</a>
+                <span class="fw-bold text-success">Available</span>
+                <a href="https://wa.me/919561900745?text=Hi, I want to order Palak/Methi" class="btn btn-sm btn-success rounded-pill px-3">Order</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-          <div class="card product-card">
-            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef4644b9?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Fruits">
+        <!-- Product 2 -->
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card product-card position-relative">
+            <span class="product-badge">Organic</span>
+            <img src="https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Tomatoes">
             <div class="card-body">
-              <h5 class="card-title">Seasonal Fruits</h5>
-              <p class="card-text text-muted small">Sweet and juicy farm fresh fruits.</p>
+              <h5 class="card-title">Tomatoes & Vegetables</h5>
+              <p class="card-text text-muted small">Juicy tomatoes, brinjal, lady finger & more.</p>
               <div class="d-flex justify-content-between align-items-center">
-                <span class="product-price">Fresh Daily</span>
-                <a href="https://wa.me/919561900745" class="btn btn-sm btn-outline-success rounded-pill">Order</a>
+                <span class="fw-bold text-success">Available</span>
+                <a href="https://wa.me/919561900745?text=Hi, I want to order vegetables" class="btn btn-sm btn-success rounded-pill px-3">Order</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-          <div class="card product-card">
-            <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Eggs">
+        <!-- Product 3 -->
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card product-card position-relative">
+            <span class="product-badge">Seasonal</span>
+            <img src="https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Onions">
             <div class="card-body">
-              <h5 class="card-title">Farm Fresh Eggs</h5>
-              <p class="card-text text-muted small">Free range country eggs.</p>
+              <h5 class="card-title">Onion, Potato & Roots</h5>
+              <p class="card-text text-muted small">Fresh onions, potatoes, carrots and root vegetables.</p>
               <div class="d-flex justify-content-between align-items-center">
-                <span class="product-price">Available</span>
-                <a href="https://wa.me/919561900745" class="btn btn-sm btn-outline-success rounded-pill">Order</a>
+                <span class="fw-bold text-success">Available</span>
+                <a href="https://wa.me/919561900745?text=Hi, I want onion potato" class="btn btn-sm btn-success rounded-pill px-3">Order</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-          <div class="card product-card">
-            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Honey">
+        <!-- Product 4 -->
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card product-card position-relative">
+            <span class="product-badge">Farm Fresh</span>
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef4644b9?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Mixed Vegetables">
             <div class="card-body">
-              <h5 class="card-title">Other Products</h5>
-              <p class="card-text text-muted small">Ask for current available farm products.</p>
+              <h5 class="card-title">Mixed Seasonal Basket</h5>
+              <p class="card-text text-muted small">Assorted fresh vegetables according to season.</p>
               <div class="d-flex justify-content-between align-items-center">
-                <span class="product-price">Enquiry</span>
-                <a href="https://wa.me/919561900745" class="btn btn-sm btn-outline-success rounded-pill">Order</a>
+                <span class="fw-bold text-success">Custom</span>
+                <a href="https://wa.me/919561900745?text=Hi, I want mixed vegetable basket" class="btn btn-sm btn-success rounded-pill px-3">Order</a>
               </div>
             </div>
           </div>
@@ -541,80 +647,118 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-5 bg-light">
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="py-5 bg-light">
+    <div class="container py-5">
+      <div class="text-center mb-5 fade-up">
+        <h2 class="section-title">Our Services</h2>
+        <p class="text-muted mt-3">Simple & honest farm services</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card service-card p-4 text-center">
+            <div class="service-icon"><i class="bi bi-basket"></i></div>
+            <h5>Fresh Bhajipala</h5>
+            <p class="text-muted small">Daily morning harvested organic vegetables.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card service-card p-4 text-center">
+            <div class="service-icon"><i class="bi bi-truck"></i></div>
+            <h5>Home Delivery</h5>
+            <p class="text-muted small">Delivery available in Pandharpur & nearby areas.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card service-card p-4 text-center">
+            <div class="service-icon"><i class="bi bi-whatsapp"></i></div>
+            <h5>WhatsApp Order</h5>
+            <p class="text-muted small">Just message us on WhatsApp & place your order.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up">
+          <div class="card service-card p-4 text-center">
+            <div class="service-icon"><i class="bi bi-geo-alt"></i></div>
+            <h5>Farm Visit</h5>
+            <p class="text-muted small">Come visit our farm in Supali anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="py-5">
     <div class="container py-5">
       <div class="row g-5">
-        <div class="col-lg-5">
-          <h2 class="section-title text-start">Contact Us</h2>
-          <p class="text-muted mt-4">Want to order or visit Vaibhav Farms? Get in touch with us.</p>
+        <div class="col-lg-5 fade-up">
+          <h2 class="section-title text-start">Contact Vaibhav Farms</h2>
+          <p class="text-muted mt-4">Want fresh bhajipala or visit the farm? Contact us anytime.</p>
 
           <div class="mt-4">
             <div class="d-flex mb-4">
-              <i class="bi bi-person-fill text-success fs-4 me-3"></i>
+              <i class="bi bi-person-fill text-success fs-3 me-3"></i>
               <div>
                 <h6 class="mb-1">Owner</h6>
                 <p class="text-muted mb-0">Vaibhav Yelmar</p>
               </div>
             </div>
             <div class="d-flex mb-4">
-              <i class="bi bi-geo-alt-fill text-success fs-4 me-3"></i>
+              <i class="bi bi-geo-alt-fill text-success fs-3 me-3"></i>
               <div>
-                <h6 class="mb-1">Address</h6>
+                <h6 class="mb-1">Farm Address</h6>
                 <p class="text-muted mb-0">
-                  Supali, Pandharpur,<br>
+                  Supali, Pandharpur<br>
                   Solapur - 413304<br>
-                  Maharashtra, India
+                  Maharashtra
                 </p>
               </div>
             </div>
             <div class="d-flex mb-4">
-              <i class="bi bi-telephone-fill text-success fs-4 me-3"></i>
+              <i class="bi bi-telephone-fill text-success fs-3 me-3"></i>
               <div>
                 <h6 class="mb-1">Phone / WhatsApp</h6>
-                <p class="text-muted mb-0">
-                  <a href="tel:+919561900745" class="text-decoration-none text-muted">+91 95619 00745</a>
+                <p class="mb-0">
+                  <a href="tel:+919561900745" class="text-decoration-none fw-semibold text-success">+91 95619 00745</a>
                 </p>
               </div>
             </div>
             <div class="d-flex mb-4">
-              <i class="bi bi-envelope-fill text-success fs-4 me-3"></i>
+              <i class="bi bi-envelope-fill text-success fs-3 me-3"></i>
               <div>
                 <h6 class="mb-1">Email</h6>
-                <p class="text-muted mb-0">
+                <p class="mb-0">
                   <a href="mailto:vaibhavyelmar@gmail.com" class="text-decoration-none text-muted">vaibhavyelmar@gmail.com</a>
                 </p>
               </div>
             </div>
             <div class="d-flex">
-              <i class="bi bi-clock-fill text-success fs-4 me-3"></i>
+              <i class="bi bi-clock-fill text-success fs-3 me-3"></i>
               <div>
-                <h6 class="mb-1">Working Hours</h6>
-                <p class="text-muted mb-0">8:00 AM to 6:00 PM</p>
+                <h6 class="mb-1">Timing</h6>
+                <p class="text-muted mb-0">8:00 AM to 6:00 PM (All Days)</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-7">
+        <div class="col-lg-7 fade-up">
           <div class="contact-form">
+            <h5 class="mb-4">Send Message</h5>
             <form id="contactForm">
               <div class="row g-3">
                 <div class="col-md-6">
-                  <label class="form-label">Full Name</label>
                   <input type="text" class="form-control" placeholder="Your Name" required>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Phone Number</label>
-                  <input type="tel" class="form-control" placeholder="Your Phone" required>
+                  <input type="tel" class="form-control" placeholder="Phone Number" required>
                 </div>
                 <div class="col-12">
-                  <label class="form-label">Subject</label>
-                  <input type="text" class="form-control" placeholder="Order / Visit / Enquiry">
+                  <input type="text" class="form-control" placeholder="What do you need? (Bhajipala / Visit)">
                 </div>
                 <div class="col-12">
-                  <label class="form-label">Message</label>
-                  <textarea class="form-control" rows="5" placeholder="Write your message..." required></textarea>
+                  <textarea class="form-control" rows="4" placeholder="Your message..." required></textarea>
                 </div>
                 <div class="col-12">
                   <button type="submit" class="btn btn-primary-custom text-white w-100">Send Message</button>
@@ -627,7 +771,7 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="pt-5 pb-4">
     <div class="container">
       <div class="row g-4">
@@ -648,8 +792,8 @@
           <ul class="list-unstyled">
             <li class="mb-2"><a href="#home">Home</a></li>
             <li class="mb-2"><a href="#about">About</a></li>
-            <li class="mb-2"><a href="#services">Services</a></li>
-            <li class="mb-2"><a href="#products">Products</a></li>
+            <li class="mb-2"><a href="#products">Bhajipala</a></li>
+            <li class="mb-2"><a href="#contact">Contact</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-3">
@@ -660,12 +804,12 @@
         </div>
         <div class="col-lg-3">
           <h6 class="text-white mb-3">Working Hours</h6>
-          <p class="small">Monday - Sunday<br>8:00 AM to 6:00 PM</p>
+          <p class="small">Every Day<br>8:00 AM – 6:00 PM</p>
         </div>
       </div>
       <hr class="my-4 border-light opacity-25">
       <div class="text-center small">
-        © 2025 Vaibhav Farms. All Rights Reserved. | Owned by Vaibhav Yelmar
+        © 2025 Vaibhav Farms • Owned by Vaibhav Yelmar • Supali, Pandharpur
       </div>
     </div>
   </footer>
@@ -673,76 +817,71 @@
   <!-- Back to Top -->
   <button id="backToTop"><i class="bi bi-arrow-up"></i></button>
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Active nav link
+    // Active nav
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
-
     window.addEventListener('scroll', () => {
       let current = '';
-      sections.forEach(section => {
-        if (scrollY >= section.offsetTop - 100) {
-          current = section.getAttribute('id');
-        }
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
       });
       navLinks.forEach(link => {
         link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
       });
-
-      // Back to top button
-      document.getElementById('backToTop').style.display = window.scrollY > 400 ? 'flex' : 'none';
+      document.getElementById('backToTop').style.display = scrollY > 400 ? 'flex' : 'none';
     });
 
-    document.getElementById('backToTop').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    document.getElementById('backToTop').onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
-    // Close mobile menu
+    // Mobile menu close
     document.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         const nav = document.querySelector('.navbar-collapse');
-        if (nav.classList.contains('show')) {
-          new bootstrap.Collapse(nav).hide();
-        }
+        if (nav.classList.contains('show')) new bootstrap.Collapse(nav).hide();
       });
     });
 
-    // Counter animation
+    // Counter
     let counted = false;
-    function startCounting() {
+    function startCount() {
       if (counted) return;
-      if (window.scrollY > document.querySelector('.stats').offsetTop - 500) {
-        document.querySelectorAll('.stat-number').forEach(counter => {
-          const target = +counter.getAttribute('data-count');
-          let current = 0;
+      if (scrollY > document.querySelector('.stats').offsetTop - 450) {
+        document.querySelectorAll('.stat-number').forEach(el => {
+          const target = +el.dataset.count;
+          let cur = 0;
           const update = () => {
-            current += target / 80;
-            if (current < target) {
-              counter.innerText = Math.ceil(current);
+            cur += target / 70;
+            if (cur < target) {
+              el.innerText = Math.ceil(cur);
               requestAnimationFrame(update);
-            } else {
-              counter.innerText = target;
-            }
+            } else el.innerText = target;
           };
           update();
         });
         counted = true;
       }
     }
-    window.addEventListener('scroll', startCounting);
+    window.addEventListener('scroll', startCount);
 
-    // Contact form
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
+    // Fade up animation
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold: 0.15});
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Form
+    document.getElementById('contactForm').onsubmit = function(e) {
       e.preventDefault();
-      alert('Thank you! Your message has been received. We will contact you soon.');
+      alert('Thank you! Message sent to Vaibhav Farms. We will contact you soon.');
       this.reset();
-    });
+    };
   </script>
 </body>
 </html>
